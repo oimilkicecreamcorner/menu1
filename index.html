@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OI Milk & Ice Cream Corner</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&family=Playfair+Display:wght@700;800;900&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ===== MOBILE-FIRST BASE (default = mobile) ===== */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #FFFFFF;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 16px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .content {
+            width: 100%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Logo section */
+        .logo-section {
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .logo-image {
+            width: 100%;
+            max-width: 220px;
+            height: auto;
+            margin: 0 auto 12px;
+            display: block;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .logo-image:hover {
+            transform: scale(1.05);
+        }
+
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            font-size: 16px;
+            color: #F4A460;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .stars span {
+            animation: shimmer 2s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .stars span:nth-child(1) { animation-delay: 0s, 0s; }
+        .stars span:nth-child(2) { animation-delay: 0s, 0.2s; }
+        .stars span:nth-child(3) { animation-delay: 0s, 0.4s; }
+        .stars span:nth-child(4) { animation-delay: 0s, 0.6s; }
+        .stars span:nth-child(5) { animation-delay: 0s, 0.8s; }
+
+        .stars span:hover {
+            transform: scale(1.3) rotate(15deg);
+        }
+
+        /* Main heading */
+        .greeting {
+            font-size: 12px;
+            color: #8B6F47;
+            margin-bottom: 6px;
+            font-weight: 500;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .main-title {
+            font-size: 22px;
+            font-weight: 900;
+            color: #E63946;
+            margin-bottom: 10px;
+            line-height: 1.3;
+            letter-spacing: -0.5px;
+            animation: fadeInUp 1s ease-out 0.4s both;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            word-break: break-word;
+        }
+
+        .subtext {
+            font-size: 11px;
+            color: #8B6F47;
+            margin-bottom: 28px;
+            line-height: 1.5;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 600;
+        }
+
+        /* Sparkle lines */
+        .sparkles {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .sparkle {
+            font-size: 16px;
+            opacity: 0.8;
+            animation: pulse 2s ease-in-out infinite;
+            filter: drop-shadow(0 2px 4px rgba(244, 164, 96, 0.4));
+        }
+
+        .sparkle-line {
+            width: 30px;
+            height: 2px;
+            background: #F4A460;
+            opacity: 0.6;
+        }
+
+        /* Button */
+        .btn {
+            background: #E63946;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(230, 57, 70, 0.3);
+            animation: fadeInUp 1s ease-out 0.7s both;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 0.5px;
+            text-decoration: none;
+            width: 100%;
+            max-width: 260px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s ease;
+            z-index: 0;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-arrow {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #d42830;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(230, 57, 70, 0.4);
+        }
+
+        .btn:hover .btn-arrow {
+            transform: translateX(4px);
+        }
+
+        .btn-icon-img {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+
+        /* Divider with heart */
+        .divider {
+            width: 100%;
+            max-width: 280px;
+            height: 1px;
+            background: #E8D5C4;
+            margin: 28px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 0.8s both;
+        }
+
+        .divider-heart {
+            background: #FFFFFF;
+            padding: 0 12px;
+            font-size: 16px;
+            color: #E63946;
+            opacity: 0.7;
+        }
+
+        /* Social links */
+        .social-section {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            animation: fadeInUp 1s ease-out 0.9s both;
+            font-size: 12px;
+            color: #8B6F47;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #8B6F47;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .social-link:hover {
+            color: #E63946;
+            transform: scale(1.05);
+        }
+
+        .social-icon {
+            width: 22px;
+            height: 22px;
+            display: inline-block;
+            object-fit: contain;
+        }
+
+        /* ===== DESKTOP STYLES (≥768px) ===== */
+        @media (min-width: 768px) {
+            body {
+                padding: 40px 20px;
+            }
+
+            .logo-image {
+                max-width: 320px;
+                margin-bottom: 16px;
+            }
+
+            .stars {
+                gap: 8px;
+                font-size: 20px;
+            }
+
+            .greeting {
+                font-size: 14px;
+                margin-bottom: 8px;
+            }
+
+            .main-title {
+                font-size: 48px;
+                margin-bottom: 16px;
+                line-height: 1.2;
+            }
+
+            .subtext {
+                font-size: 14px;
+                margin-bottom: 40px;
+            }
+
+            .sparkles {
+                gap: 12px;
+                margin-bottom: 24px;
+            }
+
+            .sparkle-line {
+                width: 40px;
+                height: 3px;
+            }
+
+            .btn {
+                padding: 16px 44px;
+                font-size: 16px;
+                gap: 12px;
+                width: auto;
+                max-width: none;
+            }
+
+            .btn-icon-img {
+                width: 22px;
+                height: 22px;
+            }
+
+            .divider {
+                max-width: 400px;
+                margin: 40px auto;
+            }
+
+            .social-section {
+                flex-direction: row;
+                gap: 24px;
+                font-size: 14px;
+            }
+
+            .social-icon {
+                width: 24px;
+                height: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <!-- Logo -->
+            <div class="logo-section">
+                <img src="logo.png" alt="OI Milk & Ice Cream Corner Logo" class="logo-image">
+                <div class="stars">
+                    <span>⭐</span>
+                    <span>⭐</span>
+                    <span>⭐</span>
+                    <span>⭐</span>
+                    <span>⭐</span>
+                </div>
+            </div>
+
+            <!-- Text -->
+            <div class="greeting">Welcome to</div>
+            <h1 class="main-title">OI MILK AND ICE CREAM CORNER</h1>
+            <p class="subtext">PREMIUN ICE CREAM WITH AFFORDABLE PRICE</p>
+
+            <!-- Sparkles -->
+            <div class="sparkles">
+                <div class="sparkle-line"></div>
+                <div class="sparkle">✨</div>
+                <div class="sparkle-line"></div>
+            </div>
+
+            <!-- Button -->
+            <a href="menu.html" class="btn">
+                <span class="btn-content">
+                    <img src="ice-cream-icon.png" alt="Ice Cream" class="btn-icon-img">
+                    <span>View The Menu Here</span>
+                    <span class="btn-arrow">→</span>
+                </span>
+            </a>
+
+            <!-- Divider -->
+            <div class="divider">
+                <span class="divider-heart">❤️</span>
+            </div>
+
+            <!-- Social Links -->
+            <div class="social-section">
+                <a href="https://www.tiktok.com/@oimilkicecreamcorner" class="social-link" target="_blank">
+                    <img src="tiktok-icon.png" alt="TikTok" class="social-icon">
+                    <span>@oimilkicecreamcorner</span>
+                </a>
+                <a href="https://www.instagram.com/oimilk_icecreamcorner?stkn=MWp2cHRxNWdjdHh1bQ==" class="social-link" target="_blank">
+                    <img src="instagram-icon.png" alt="Instagram" class="social-icon">
+                    <span>@oimilk_icecreamcorner</span>
+                </a>
+                <a href="https://wa.me/6285157166618" class="social-link" target="_blank">
+                    <img src="whatsapp-icon.png" alt="WhatsApp" class="social-icon">
+                    <span>Chat WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Ripple effect on button click (same as Laravel version)
+        document.querySelector('.btn').addEventListener('mousedown', function(e) {
+            const rect = this.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const ripple = document.createElement('span');
+            ripple.style.position = 'absolute';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.style.width = '0';
+            ripple.style.height = '0';
+            ripple.style.borderRadius = '50%';
+            ripple.style.backgroundColor = 'rgba(255, 255, 255, 0.6)';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.transform = 'translate(-50%, -50%)';
+            ripple.style.animation = 'ripple 0.6s ease-out';
+
+            this.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+
+        // Ripple keyframe
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                from { width: 0; height: 0; opacity: 1; }
+                to { width: 300px; height: 300px; opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
